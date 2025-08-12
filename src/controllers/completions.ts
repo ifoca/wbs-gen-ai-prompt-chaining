@@ -16,14 +16,14 @@ export const createCompletion: RequestHandler<unknown, ResponseCompletion, Incom
   const client = new OpenAI({
     apiKey:
       process.env.NODE_ENV === 'development'
-        ? process.env.LOCAL_LLM_URL
+        ? process.env.LOCAL_LLM_KEY
         : process.env.OPENAI_API_KEY,
     baseURL: process.env.NODE_ENV === 'development' ? process.env.LOCAL_LLM_URL : undefined
   });
   const baseRequest: ChatCompletionCreateParamsNonStreaming = {
     model:
       process.env.NODE_ENV === 'development'
-        ? process.env.LOCAL_LLM_URL!
+        ? process.env.LOCAL_LLM_MODEL!
         : process.env.OPENAI_MODEL!,
     messages: [
       { role: 'developer', content: 'You are a helpful assisstant' },
