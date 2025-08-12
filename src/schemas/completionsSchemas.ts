@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const promptBodySchema = z.object({
+export const PromptBodySchema = z.object({
   prompt: z
     .string()
     .min(1, 'Prompt cannot be empty')
